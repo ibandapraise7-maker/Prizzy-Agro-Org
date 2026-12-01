@@ -1,0 +1,280 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prizzy Agro Organisation | Empowering Communities Through Sustainable Agriculture</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #2d5a27;
+            --light-green: #4a8c3f;
+            --earth-cream: #f8f6f0;
+            --warm-amber: #d9822b;
+            --dark-text: #222222;
+            --white: #ffffff;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--earth-cream);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+        h1, h2, h3 { font-family: 'Lora', serif; color: var(--primary-green); }
+        header {
+            background-color: var(--white);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo {
+            font-family: 'Lora', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            text-decoration: none;
+        }
+        .logo span { color: var(--warm-amber); }
+        nav a {
+            margin-left: 1.5rem;
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        nav a:hover { color: var(--light-green); }
+        .hero {
+            background: linear-gradient(rgba(45, 90, 39, 0.85), rgba(45, 90, 39, 0.85)), #2d5a27;
+            color: var(--white);
+            text-align: center;
+            padding: 6rem 5%;
+        }
+        .hero h1 { color: var(--white); font-size: 2.8rem; margin-bottom: 1rem; }
+        .hero p { max-width: 700px; margin: 0 auto 2rem; font-size: 1.15rem; }
+        .btn {
+            display: inline-block;
+            padding: 0.85rem 1.8rem;
+            background-color: var(--warm-amber);
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn:hover { background-color: #b86b1e; }
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--white);
+            margin-left: 10px;
+        }
+        .btn-outline:hover { background-color: var(--white); color: var(--primary-green); }
+        section { padding: 4.5rem 5%; max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; font-size: 2.2rem; margin-bottom: 0.5rem; }
+        .section-subtitle { text-align: center; color: #555; margin-bottom: 3rem; }
+        .mission-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        /* Updated Image Containers so photos fit cleanly */
+        .image-placeholder {
+            width: 100%;
+            height: 320px;
+            background-color: #dce4d8;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 300px));
+            gap: 20px;
+        }
+        .product-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            display: flex;
+            flex-direction: column;
+        }
+        .product-img-slot {
+            height: 100px;
+            width: 100;
+            background-color: #e6ece3;
+            overflow: hidden;
+        }
+       
+        .product-img-slot img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            display: block;
+        }
+        .product-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .product-info h3 { margin-bottom: 0.5rem; }
+        .product-info p { font-size: 0.95rem; color: #555; margin-bottom: 1.2rem; }
+        .price-tag {
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .contact-box {
+            background-color: var(--primary-green);
+            color: var(--white);
+            border-radius: 10px;
+            padding: 3rem;
+            text-align: center;
+        }
+        .contact-box h2 { color: var(--white); margin-bottom: 1rem; }
+        .contact-details {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            margin: 2rem 0;
+            font-size: 1.1rem;
+        }
+        .contact-item strong {
+            color: var(--warm-amber);
+            display: block;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        footer {
+            background-color: #1b3817;
+            color: #ccc;
+            text-align: center;
+            padding: 2rem 5%;
+            font-size: 0.9rem;
+        }
+        footer a { color: var(--warm-amber); text-decoration: none; }
+        @media (max-width: 768px) {
+            .mission-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2rem; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#home" class="logo">Prizzy<span> Agro Organisation</span></a>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#mission">Our Impact</a>
+            <a href="#products">Products</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <a href="tel:+256751122769" class="btn">Call Us</a>
+    </header>
+
+    <!-- Home / Hero Section -->
+    <div id="home" class="hero">
+        <h1>Growing Food, Empowering Farmers</h1>
+        <p>Prizzy Agro Organisation is a social enterprise partnering with smallholder rural farmers to produce organic, sustainably grown harvests while reinvesting 70% of profits into community training and clean water access.</p>
+        <a href="#products" class="btn">Explore Our Produce</a>
+        <a href="#contact" class="btn btn-outline">Partner With Us</a>
+    </div>
+
+    <!-- Social Impact / Mission Section -->
+    <section id="mission">
+        <h2 class="section-title">Cultivating Social Change</h2>
+        <p class="section-subtitle">Every harvest directly supports local farming cooperatives and sustainable livelihoods.</p>
+        <div class="mission-grid">
+            <div>
+                <h3>Fair Trade & Regenerative Farming</h3>
+                <p>Smallholder farmers often face unfair market prices and changing weather patterns. We provide certified seeds, organic composting training, and guaranteed fair-trade buyback prices.</p>
+                <br>
+                <p>When you buy from Prizzy Agro Organisation, you receive farm-fresh produce while funding agricultural education for women and youth in rural communities.</p>
+                <br>
+                <a href="#contact" class="btn">Get Involved</a>
+            </div>
+             <div class="image-placeholder">
+                <img src="file:///C:/Users/SANYU/OneDrive/Pictures/Pictures/Saved%20Pictures/download.jfif" alt="Farmers working in the field">
+            </div>
+        </div>
+    </section>
+
+      <section id="products">
+        <h2 class="section-title">Our Farm Products</h2>
+        <p class="section-subtitle">This are some of our sustainable harvested and ethically sourced products directly from our partner farms.</p>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-img-slot">
+                    <img src="file:///C:/Users/SANYU/OneDrive/Pictures/Pictures/Saved%20Pictures/images%20(1).jfif">
+                </div>
+                <div class="product-info">
+                    <h3>Raw Forest Honey</h3>
+                    <p>Unprocessed, pure honey harvested sustainably by rural beekeeping cooperatives.</p>
+                    <span class="price-tag">UGX 18,000 / 500g</span>
+                    <a href="#contact" class="btn">Order Now</a>
+                </div>
+            </div>
+            <div class="product-card">
+  <div class="product-img-slot">
+    <img src="file:///C:/Users/SANYU/OneDrive/Pictures/Pictures/Saved%20Pictures/images%20(2).jfif">
+  </div>
+  <div class="product-info">
+    <h3>Shade-Grown Arabica Coffee</h3>
+    <p>Hand-picked, sun-dried specialty beans grown without synthetic fertilizers.</p>
+    <span class="price-tag">UGX 25,000 / 1kg</span>
+    <a href="#contact" class="btn">Order Now</a>
+  </div>
+</div>
+
+           <div class="product-card">
+  <div class="product-img-slot">
+    <img src="file:///C:/Users/SANYU/OneDrive/Pictures/Pictures/Saved%20Pictures/images%20(3).jfif">
+  </div>
+  <div class="product-info">
+    <h3>Vegie box</h3>
+    <p>Fresh, locally-sourced, and convenient vegetable box</p>
+    <span class="price-tag">UGX 20,000 / 1box</span>
+    <a href="#contact" class="btn">Order Now</a>
+  </div>
+</div>
+    </section>
+
+    <section id="contact">
+        <div class="contact-box">
+            <h2>Partner With HarvestHope</h2>
+            <p>Reach out to place a bulk order, subscribe to weekly produce boxes, or support our farmer training programs.</p>
+            <div class="contact-details">
+                <div class="contact-item"><strong>Phone</strong>+256 751122769</div>
+                <div class="contact-item"><strong>Email</strong>ibandapraise7@gmail.com</div>
+                <div class="contact-item"><strong>Location</strong>Kampala & Central Region, Uganda</div>
+            </div>
+            <a href="mailto:PrizzyAgroOrg@gmail.com" class="btn">Send Us an Email</a>
+        </div>
+    </section>
+
+    <footer>
+    </body>
+</html>
+ </div>
+    </section>
+
+    
